@@ -1,0 +1,66 @@
+---
+version: "3"
+
+vars:
+  PY_VERSIONS:
+    - "3.15"
+    - "3.14"
+
+  DEFAULT_PYTHON:
+    sh: python -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')" || echo "3.15"
+
+  VENV: .venv
+  PYTHON: .venv/bin/python
+
+  LINT_PATHS:
+    - platform_info.py
+    - tests
+
+tasks:
+  default:
+    desc: Run all default development tasks
+    cmds:
+      - task: lint
+      - task: export
+      - task: tests
+
+  install:
+    desc: Create virtual environment and install dependencies
+    cmds:
+      - python -m venv {{.VENV}}
+      - "{{.PYTHON}} -m pip install --upgrade pip"
+      - "{{.PYTHON}} -m pip install pytest pytest-xdist ruff black"
+    status:
+      - test -x {{.PYTHON}}
+
+  lint:
+    desc: Run Ruff and Black
+    deps:
+      - install
+    cmds:
+      - task: lint:paths
+
+  lint:paths:
+    internal: true
+    cmds:
+      - for: { var: LINT_PATHS }
+        cmd: |
+          if [ -e "{{.ITEM}}" ]; then
+            echo "[LINT] Sorting imports in {{.ITEM}}"
+            {{.PYTHON}} -m ruff check "{{.ITEM}}" --select I --fix
+
+            echo "[LINT] Formatting {{.ITEM}} with Black"
+            {{.PYTHON}} -m black "{{.ITEM}}"
+
+            echo "[LINT] Running Ruff checks on {{.ITEM}}"
+            {{.PYTHON}} -m ruff check "{{.ITEM}}" --fix
+          else
+            echo "[LINT] Skipping {{.ITEM}}, path not found"
+          fi
+
+  tests:
+    desc: Run Pytest
+    deps:
+      - install
+    cmds:
+      - "{{.PYTHON}} -m pytest -n auto --tb=auto -v -rsXxfP"
