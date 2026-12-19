@@ -3,12 +3,12 @@
 Description:
     This script compiles information about the current platform, like the OS (type, release, version, etc),
     Python (version, binary location, implementation, etc), and more into a single `PlatformInfo()` class object.
-    
+
     The `PlatformInfo()` class detects the current OS and also adds "extra" platform-specific info, like the libc version
     for Unix-based distributions.
-    
+
     The script also has a CLI, implemented with `argparse`. Run `python platform_info.py --help` to see available options.
-    
+
 Usage:
     - Run the program as a script with `python platform_info.py`
         - A `PlatformInfo()` object is initialized and the code in `main.py` is executed.
@@ -95,7 +95,7 @@ def _set_logging_level(
 
     logging.getLogger().setLevel(log_level)
 
-    log.debug(f"Logging configured")
+    log.debug("Logging configured")
 
 
 def get_args() -> argparse.Namespace:
@@ -154,7 +154,7 @@ def convert_bytes(
     """
     if as_obj and as_str:
         raise ValueError(
-            f"Cannot pass both as_obj=True and as_str=True. Please use only 1 or the other."
+            "Cannot pass both as_obj=True and as_str=True. Please use only 1 or the other."
         )
 
     factor: int = 1024
@@ -287,7 +287,7 @@ def get_os_ascii(os: str) -> str | None:
 
     match os.lower():
         case "mac" | "darwin":
-            _ascii: str = f"""
+            _ascii: str = """
              .:'
          __ :'__
       .'`__`-'__``.
@@ -298,7 +298,7 @@ def get_os_ascii(os: str) -> str | None:
 """
 
         case "win32" | "windows":
-            _ascii: str = f"""
+            _ascii: str = """
                         _.-;:q=._ 
                       .' j=""^k;:\\. 
                      ; .F       ";`Y
@@ -329,7 +329,7 @@ def get_os_ascii(os: str) -> str | None:
 """
 
         case "linux":
-            _ascii: str = f"""
+            _ascii: str = """
               a8888b.
              d888888b.
              8P"YP"Y88
@@ -372,7 +372,7 @@ def get_os_ascii(os: str) -> str | None:
 """
 
         case _:
-            _ascii: str = f"""
+            _ascii: str = """
                      |
                    .' `.
                 : (     ) :
@@ -697,7 +697,6 @@ Python:
 """
 
         else:
-
             msg: str = f"""[ Platform Information ]
 OS:
     Type: {self.system}
@@ -736,9 +735,7 @@ def main(options: argparse.Namespace):
         print(platform_info)
 
     else:
-
         if options.verbosity == 0 or options.verbosity is None:
-
             msg: str = f"""[ Platform Info ]
     OS: {platform_info.system}
     CPU: {platform_info.processor} ({platform_info.cpu_count} core(s))
