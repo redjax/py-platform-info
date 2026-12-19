@@ -1,5 +1,5 @@
 ## Set assumed Python version
-target-version = "py311"
+target-version = "py314"
 
 ## Same as Black.
 line-length = 88
@@ -7,12 +7,13 @@ line-length = 88
 ## Enable pycodestyle ("E") and Pyflakes ("F") codes by default
 #  # Docs: https://beta.ruff.rs/docs/rules/
 lint.select = [
-    "D",    ## pydocstyle
-    "E",    ## pycodestyle
-    "F401", ## remove unused imports
-    "I",    ## isort
-    "I001", ## Unused imports
+    "D", ## pydocstyle
+    "E", ## pycodestyle
+    "F", ## remove unused imports
+    "I", ## isort
 ]
+
+lint.extend-select = ["I"]
 
 ## Ignore specific checks.
 #  Comment lines in list below to "un-ignore."
@@ -41,6 +42,8 @@ lint.ignore = [
     "E501", ## Line too long
     "E722", ## Do note use bare `except`
     "F401", ## imported but unused
+    "F403", ## Wildcard imports
+    "F405", ## Names in __all__ from wildcard imports
 ]
 
 ## Allow autofix for all enabled rules (when "--fix") is provided.
@@ -112,9 +115,6 @@ exclude = [
 [lint.per-file-ignores]
 "__init__.py" = ["D104"]
 
-## Allow unused variables when underscore-prefixed.
-# dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
-
 [lint.mccabe]
 max-complexity = 10
 
@@ -123,7 +123,6 @@ combine-as-imports = true
 force-sort-within-sections = true
 force-wrap-aliases = true
 ## Use a single line after each import block.
-lines-after-imports = 1
 ## Use a single line between direct and from import
 # lines-between-types = 1
 ## Order imports by type, which is determined by case,
