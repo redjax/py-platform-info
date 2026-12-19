@@ -29,7 +29,6 @@ def test_fail_platform_system(detected_system: str):
 
 @mark.xfail
 def test_fail_get_full_platform_info():
-
     plat: platform_info.PlatformInfo = platform_info.get_platform_info()
 
     assert plat.system == "Force test failure", ValueError("This test should fail")
@@ -84,7 +83,7 @@ def test_platform_ascii():
 
         raise exc
 
-    log.debug(f"Displaying ASCII art for platform")
+    log.debug("Displaying ASCII art for platform")
     log.debug(f"\n{plat.ascii_art}")
 
 
