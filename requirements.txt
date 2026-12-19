@@ -1,5 +1,5 @@
 argcomplete==3.4.0
-black==24.8.0
+black==26.10.1
 click==8.1.7
 colorlog==6.8.2
 distlib==0.3.8
