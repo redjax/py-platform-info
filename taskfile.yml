@@ -64,3 +64,13 @@ tasks:
       - install
     cmds:
       - "{{.PYTHON}} -m pytest -n auto --tb=auto -v -rsXxfP"
+
+  hooks:install:
+    desc: Install Git hooks
+    cmds:
+      - prek install
+
+  hooks:
+    desc: Run all hooks against the repository
+    cmds:
+      - prek run --all-files
